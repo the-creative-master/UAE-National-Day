@@ -49,8 +49,9 @@ css/style.css       design tokens, layout, animations
 js/main.js          nav, reveal-on-scroll, fireworks canvas, emirates explorer,
                     quotes carousel, facts carousel, quiz, greeting-card canvas renderer
 serve.py            no-cache static preview server
-assets/img/         generated imagery (hero, majlis, 7 emirates, oryx, ghaf,
-                    fireworks, heritage village, food, Al Ain oasis)
+assets/img/         generated imagery as WebP (hero, majlis, 7 emirates, oryx, ghaf,
+                    anthem, fireworks, heritage village, food, Al Ain oasis) + og-hero.jpg
+                    for social previews only
 assets/fonts/       self-hosted woff2: Cormorant Garamond, Manrope, Amiri (OFL)
 ```
 
