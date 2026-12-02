@@ -12,7 +12,7 @@
   <meta property="og:image" content="assets/img/hero-dunes.jpg">
   <meta property="og:locale" content="en_AE">
   <meta property="og:locale:alternate" content="ar_AE">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1222'/%3E%3Crect x='18' y='14' width='30' height='36' fill='%23fff'/%3E%3Crect x='18' y='14' width='30' height='12' fill='%2300732f'/%3E%3Crect x='18' y='38' width='30' height='12' fill='%23000'/%3E%3Crect x='18' y='14' width='8' height='36' fill='%23f00'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1222'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='600' fill='%23f1d27b'%3E55%3C/text%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/img/hero-dunes.jpg" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/amiri-arabic-700-normal.woff2" crossorigin>
@@ -26,7 +26,7 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Eid Al Etihad 2026 — back to top">
-        <span class="brand-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-mark" aria-hidden="true">55</span>
         <span class="brand-text">
           <span class="brand-ar" lang="ar" dir="rtl">عيد الاتحاد</span>
           <span class="brand-en">Eid Al Etihad <b>2026</b></span>
@@ -66,9 +66,6 @@
         <img src="assets/img/hero-dunes.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
       </div>
       <canvas class="hero-fx" id="fx" aria-hidden="true"></canvas>
-      <div class="hero-falcon" aria-hidden="true">
-        <img src="assets/img/falcon.png" alt="" width="1200" height="655" decoding="async">
-      </div>
 
       <div class="container hero-wrap">
         <div class="hero-content">
@@ -99,6 +96,7 @@
         </div>
       </div>
 
+      <p class="hero-note">An independent tribute — not an official government website</p>
       <div class="hero-hint" aria-hidden="true">Tap the sky to launch fireworks</div>
       <a class="scroll-cue" href="#story" aria-label="Scroll to the story"><span class="mouse"></span></a>
     </section>
@@ -341,31 +339,10 @@
         <div class="flag-block reveal">
           <div class="flag-wrap">
             <svg class="flag" viewBox="0 0 600 300" role="img" aria-label="The flag of the United Arab Emirates — red, green, white and black">
-              <defs>
-                <filter id="flag-wave" x="-10%" y="-10%" width="120%" height="120%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="noise">
-                    <animate attributeName="baseFrequency" values="0.012 0.03;0.016 0.035;0.012 0.03" dur="7s" repeatCount="indefinite"/>
-                  </feTurbulence>
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
-                </filter>
-                <linearGradient id="flag-shade" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" stop-color="#000" stop-opacity="0.2"/>
-                  <stop offset="0.25" stop-color="#fff" stop-opacity="0.08"/>
-                  <stop offset="0.5" stop-color="#000" stop-opacity="0.12"/>
-                  <stop offset="0.75" stop-color="#fff" stop-opacity="0.08"/>
-                  <stop offset="1" stop-color="#000" stop-opacity="0.24"/>
-                </linearGradient>
-                <clipPath id="flag-clip"><rect width="600" height="300" rx="6"/></clipPath>
-              </defs>
-              <g clip-path="url(#flag-clip)">
-                <g filter="url(#flag-wave)">
-                  <rect x="-20" y="-20" width="640" height="340" fill="#ffffff"/>
-                  <rect x="-20" y="-20" width="640" height="120" fill="#00732f"/>
-                  <rect x="-20" y="200" width="640" height="120" fill="#000000"/>
-                  <rect x="-20" y="-20" width="170" height="340" fill="#ff0000"/>
-                </g>
-                <rect width="600" height="300" fill="url(#flag-shade)"/>
-              </g>
+              <rect width="600" height="300" fill="#ffffff"/>
+              <rect width="600" height="100" fill="#009739"/>
+              <rect y="200" width="600" height="100" fill="#000000"/>
+              <rect width="150" height="300" fill="#ef3340"/>
             </svg>
             <p class="flag-caption">
               Designed in 1971 by Abdullah Mohammed Al Maainah — then just nineteen years old.
@@ -373,20 +350,22 @@
             </p>
           </div>
           <ul class="flag-meanings">
-            <li><i style="--c:#ff0000"></i><div><b>Red</b><span>Bravery, strength and courage</span></div></li>
-            <li><i style="--c:#00732f"></i><div><b>Green</b><span>Hope, joy, optimism and love</span></div></li>
-            <li><i style="--c:#ffffff"></i><div><b>White</b><span>Peace and honesty</span></div></li>
-            <li><i style="--c:#000000"></i><div><b>Black</b><span>Strength of mind, and the defeat of enemies</span></div></li>
+            <li><i style="--c:#ef3340"></i><div><b>Red</b><span>Bravery, strength and courage · #EF3340 · Pantone 186 C</span></div></li>
+            <li><i style="--c:#009739"></i><div><b>Green</b><span>Hope, joy, optimism and love · #009739 · Pantone 348 C</span></div></li>
+            <li><i style="--c:#ffffff"></i><div><b>White</b><span>Peace and honesty · #FFFFFF</span></div></li>
+            <li><i style="--c:#000000"></i><div><b>Black</b><span>Strength of mind, and the defeat of enemies · #000000</span></div></li>
           </ul>
         </div>
 
         <div class="sym-grid">
-          <article class="sym-card falcon reveal">
-            <img src="assets/img/falcon.png" alt="A golden falcon with spread wings, engraved in the style of Islamic geometric art" width="1200" height="655" loading="lazy" decoding="async">
+          <article class="sym-card reveal">
+            <div class="sym-icon" aria-hidden="true">
+              <span class="ar-callig" lang="ar" dir="rtl">الصقر</span>
+            </div>
             <div>
               <span class="sym-kicker">National bird</span>
               <h3>The Falcon <span lang="ar" dir="rtl">الصقر</span></h3>
-              <p>Revered for centuries by desert hunters, the falcon sits at the heart of the UAE's coat of arms. Falconry — recognised by UNESCO as intangible heritage — is still practised with the same rituals and respect today.</p>
+              <p>Revered for centuries by desert hunters, the falcon is the national bird of the United Arab Emirates. Falconry — recognised by UNESCO as intangible heritage — is still practised with the same rituals and respect today.</p>
             </div>
           </article>
           <article class="sym-card reveal" style="--d:.1s">
@@ -602,7 +581,7 @@
               <legend>Design</legend>
               <div class="swatches">
                 <label class="swatch"><input type="radio" name="tpl" value="midnight" checked><span class="sw sw-midnight">Midnight</span></label>
-                <label class="swatch"><input type="radio" name="tpl" value="union"><span class="sw sw-union">Union</span></label>
+                <label class="swatch"><input type="radio" name="tpl" value="ivory"><span class="sw sw-ivory">Ivory</span></label>
                 <label class="swatch"><input type="radio" name="tpl" value="dunes"><span class="sw sw-dunes">Dunes</span></label>
               </div>
             </fieldset>
@@ -644,12 +623,11 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="flag-stripe" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
         <div class="f-brand">
           <a class="brand" href="#top" aria-label="Back to top">
-            <span class="brand-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="brand-mark" aria-hidden="true">55</span>
             <span class="brand-text">
               <span class="brand-ar" lang="ar" dir="rtl">عيد الاتحاد</span>
               <span class="brand-en">Eid Al Etihad <b>2026</b></span>

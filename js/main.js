@@ -107,7 +107,7 @@
   } else counters.forEach(animateCount);
 
   /* ------------------------------------------------------------------
-   * Hero: fireworks canvas + falcon parallax
+   * Hero: fireworks canvas
    * ------------------------------------------------------------------ */
   const hero = $('#top');
   const canvas = $('#fx');
@@ -227,18 +227,6 @@
       if (celebrate) celebrate.addEventListener('click', () => {
         for (let i = 0; i < 6; i++) setTimeout(() => launch(W * (0.15 + Math.random() * 0.7)), i * 170);
       });
-
-      // Gentle parallax on the falcon
-      const falcon = $('.hero-falcon');
-      if (falcon && window.matchMedia('(hover: hover)').matches) {
-        hero.addEventListener('pointermove', (e) => {
-          const r = hero.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          falcon.style.setProperty('--px', (x * 22).toFixed(1) + 'px');
-          falcon.style.setProperty('--py', (y * 16).toFixed(1) + 'px');
-        });
-      }
     }
   }
 
@@ -501,7 +489,7 @@
     ];
     const TPL = {
       midnight: { bg: ['#070b16', '#111a30'], fg: '#f6efe0', gold: '#e3c468', sub: 'rgba(255,255,255,.74)', pattern: 'rgba(212,175,55,.13)', frame: 'rgba(212,175,55,.45)' },
-      union:    { bg: ['#fbf8f1', '#ede4cf'], fg: '#111a30', gold: '#8a6a12', sub: 'rgba(17,26,48,.72)',   pattern: 'rgba(11,18,34,.07)',   frame: 'rgba(11,18,34,.25)' },
+      ivory:    { bg: ['#fbf8f1', '#ede4cf'], fg: '#111a30', gold: '#8a6a12', sub: 'rgba(17,26,48,.72)',   pattern: 'rgba(11,18,34,.07)',   frame: 'rgba(11,18,34,.25)' },
       dunes:    { bg: ['#f3d98b', '#d08f3c'], fg: '#2b1a05', gold: '#5a3a0a', sub: 'rgba(43,26,5,.75)',     pattern: 'rgba(255,255,255,.22)',frame: 'rgba(43,26,5,.3)' }
     };
     const state = { tpl: 'midnight', to: '', from: '', msg: 0 };
@@ -522,10 +510,10 @@
     };
     const flag = (x, y, w, h) => {
       const red = w * 0.25, sh = h / 3;
-      ctx.fillStyle = '#00732f'; ctx.fillRect(x, y, w, sh);
+      ctx.fillStyle = '#009739'; ctx.fillRect(x, y, w, sh);
       ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y + sh, w, sh);
       ctx.fillStyle = '#000000'; ctx.fillRect(x, y + sh * 2, w, sh);
-      ctx.fillStyle = '#ff0000'; ctx.fillRect(x, y, red, h);
+      ctx.fillStyle = '#ef3340'; ctx.fillRect(x, y, red, h);
     };
     const wrap = (text, maxWidth) => {
       const words = text.split(' '), lines = []; let line = '';
@@ -576,11 +564,9 @@
         ctx.strokeStyle = t.frame; ctx.lineWidth = 1.5;
         ctx.strokeRect(28, 28, GW - 56, GH - 56);
       }
-      if (state.tpl === 'union') {
-        flag(0, 0, 56, GH);
-      }
 
-      // Small flag top-left
+      // Small flag top-left — exact 1:2, with clear space kept free of pattern
+      ctx.fillStyle = g; ctx.fillRect(72 - 28, 72 - 28, 96 + 56, 48 + 56);
       flag(72, 72, 96, 48);
 
       // Header
@@ -696,10 +682,4 @@
       flash(ok ? 'Sharing is not available here — link and message copied instead.' : 'Sharing is not available in this browser.');
     });
   }
-
-  /* ------------------------------------------------------------------
-   * Flag: respect reduced motion (pause SMIL animation)
-   * ------------------------------------------------------------------ */
-  const flagSvg = $('.flag');
-  if (flagSvg && reduceMotion && flagSvg.pauseAnimations) flagSvg.pauseAnimations();
 })();
