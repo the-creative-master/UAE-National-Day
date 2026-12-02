@@ -32,12 +32,14 @@ Content is bilingual (English + Arabic), fully responsive, keyboard-accessible, 
 
 ## Run it
 
-No build step, no dependencies. Any static file server works:
+No build step, no dependencies. Use the bundled preview server (it sends `Cache-Control: no-store` so edits always show up immediately):
 
 ```bash
-python3 -m http.server 4173 --bind 0.0.0.0
+python3 serve.py 4173
 # then open http://localhost:4173
 ```
+
+Any static file server works too, but plain `python3 -m http.server` sends no cache headers, so browsers may keep a stale stylesheet — hard-refresh if you use it.
 
 ## Structure
 
@@ -46,6 +48,7 @@ index.html          markup + inline SVG flag
 css/style.css       design tokens, layout, animations
 js/main.js          nav, reveal-on-scroll, fireworks canvas, emirates explorer,
                     quotes carousel, facts carousel, quiz, greeting-card canvas renderer
+serve.py            no-cache static preview server
 assets/img/         generated imagery (hero, majlis, 7 emirates, oryx, ghaf,
                     fireworks, heritage village, food, Al Ain oasis)
 assets/fonts/       self-hosted woff2: Cormorant Garamond, Manrope, Amiri (OFL)
