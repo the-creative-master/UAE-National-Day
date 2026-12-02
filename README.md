@@ -30,17 +30,6 @@ Content is bilingual (English + Arabic), fully responsive, keyboard-accessible, 
 - No AI-generated image depicts a leader, a person, or a flag.
 - The site states clearly that it is an independent tribute, not an official portal.
 
-## Run it
-
-No build step, no dependencies. Use the bundled preview server (it sends `Cache-Control: no-store` so edits always show up immediately):
-
-```bash
-python3 serve.py 4173
-# then open http://localhost:4173
-```
-
-Any static file server works too, but plain `python3 -m http.server` sends no cache headers, so browsers may keep a stale stylesheet — hard-refresh if you use it.
-
 ## Structure
 
 ```
