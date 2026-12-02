@@ -223,7 +223,7 @@
         explode(x, y, true);
         setTimeout(() => explode(x + (Math.random() - 0.5) * 160, y + (Math.random() - 0.5) * 60), 200);
       });
-      const celebrate = $('#celebrate');
+      const celebrate = $('#celebrate-btn');
       if (celebrate) celebrate.addEventListener('click', () => {
         for (let i = 0; i < 6; i++) setTimeout(() => launch(W * (0.15 + Math.random() * 0.7)), i * 170);
       });
@@ -333,10 +333,13 @@
     'Sheikh Zayed Grand Mosque has 82 domes, more than a thousand columns, and room for over 40,000 worshippers.',
     'The Arabian Oryx was extinct in the wild by 1972. Captive breeding in the Gulf brought it back — the first species ever saved from that fate.',
     'The dirham arrived in 1973, replacing the Bahraini dinar in Abu Dhabi and the Qatar–Dubai riyal in the other emirates.',
-    'Falconry was inscribed on UNESCO\u2019s Intangible Cultural Heritage list in 2010, with the UAE among the founding nominating states.',
+    'Falconry, a living human heritage, is on UNESCO\u2019s Intangible Cultural Heritage list \u2014 inscribed for the UAE in 2021.',
     'The ghaf tree can live for more than a century and survive years of drought — which is why it is the UAE\u2019s national tree.',
     'Al Badiyah Mosque in Fujairah, built around 1446, is the oldest known mosque in the country.',
-    'Jebel Jais in Ras Al Khaimah rises 1,934 metres above sea level — and snow has fallen on its slopes more than once.'
+    'Jebel Jais in Ras Al Khaimah rises 1,934 metres above sea level — and snow has fallen on its slopes more than once.',
+    'Harees — wheat and meat cooked for hours until silky — joined UNESCO’s heritage list in 2023, nominated by the UAE.',
+    'Almost nine in ten residents of the UAE were born abroad — National Day is celebrated in hundreds of languages.',
+    'Al Ayyala, the dance of rows of men with bamboo sticks seen at every National Day parade, has been on UNESCO’s list since 2014.'
   ];
   const factText = $('#fact-text'), factCount = $('#fact-count');
   if (factText && factCount) {
@@ -354,6 +357,134 @@
     card?.addEventListener('mouseenter', () => clearTimeout(ftimer));
     card?.addEventListener('mouseleave', scheduleFacts);
     scheduleFacts();
+  }
+
+  /* ------------------------------------------------------------------
+   * Founding Father — quotes carousel
+   * ------------------------------------------------------------------ */
+  const quoteSlides = $$('.quote-slide');
+  const dotsWrap = $('#q-dots');
+  if (quoteSlides.length && dotsWrap) {
+    let qi = 0, qtimer = null;
+    quoteSlides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Quote ' + (i + 1) + ' of ' + quoteSlides.length);
+      b.addEventListener('click', () => { showQuote(i); scheduleQuotes(); });
+      dotsWrap.appendChild(b);
+    });
+    const dots = $$('button', dotsWrap);
+    const showQuote = (i) => {
+      qi = (i + quoteSlides.length) % quoteSlides.length;
+      quoteSlides.forEach((s, k) => s.classList.toggle('is-active', k === qi));
+      dots.forEach((d, k) => d.classList.toggle('is-active', k === qi));
+    };
+    const scheduleQuotes = () => {
+      clearTimeout(qtimer);
+      if (reduceMotion) return;
+      qtimer = setTimeout(() => { showQuote(qi + 1); scheduleQuotes(); }, 8500);
+    };
+    $('#q-next')?.addEventListener('click', () => { showQuote(qi + 1); scheduleQuotes(); });
+    $('#q-prev')?.addEventListener('click', () => { showQuote(qi - 1); scheduleQuotes(); });
+    const quotesWrap = $('#quotes');
+    if (quotesWrap) {
+      quotesWrap.addEventListener('mouseenter', () => clearTimeout(qtimer));
+      quotesWrap.addEventListener('mouseleave', scheduleQuotes);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([en]) => { en.isIntersecting ? scheduleQuotes() : clearTimeout(qtimer); }, { threshold: 0.3 }).observe(quotesWrap);
+      }
+    }
+    showQuote(0);
+  }
+
+  /* ------------------------------------------------------------------
+   * The Union Quiz
+   * ------------------------------------------------------------------ */
+  const QUIZ = [
+    { q: 'On what date was the United Arab Emirates founded?',
+      a: ['2 December 1971', '18 July 1971', '10 February 1972', '1 January 1971'], c: 0,
+      why: 'The constitution was signed at the Union House in Dubai on 2 December 1971 — the day we celebrate every year.' },
+    { q: 'Which emirate joined the federation in February 1972, completing the seven?',
+      a: ['Fujairah', 'Ras Al Khaimah', 'Ajman', 'Umm Al Quwain'], c: 1,
+      why: 'Ras Al Khaimah joined on 10 February 1972, two months after the other six.' },
+    { q: 'Where was the Union Pledge signed in July 1971?',
+      a: ['Dubai', 'Abu Dhabi', 'Al Ain', 'Sharjah'], c: 2,
+      why: 'The rulers of six emirates signed the Union Pledge in Al Ain on 18 July 1971.' },
+    { q: 'What is the national animal of the UAE?',
+      a: ['The falcon', 'The camel', 'The Arabian oryx', 'The sand gazelle'], c: 2,
+      why: 'The Arabian oryx — Al Maha — is the national animal. The falcon is the national bird.' },
+    { q: 'Which emirate has coastline on both the Arabian Gulf and the Gulf of Oman?',
+      a: ['Dubai', 'Fujairah', 'Sharjah', 'Ajman'], c: 2,
+      why: 'Sharjah\u2019s east-coast enclaves — Khor Fakkan, Kalba and Dibba Al Hisn — face the Gulf of Oman.' },
+    { q: 'What does the national anthem\u2019s title, \u201cIshy Bilady\u201d, mean?',
+      a: ['Land of peace', 'Long live my nation', 'My home is the desert', 'One people, one flag'], c: 1,
+      why: '\u201cIshy Bilady\u201d means \u201cLong Live My Nation\u201d.' },
+    { q: 'Which is the highest peak in the UAE?',
+      a: ['Jebel Hafeet', 'Jebel Yibir', 'Jebel Jais', 'Jebel Hatta'], c: 2,
+      why: 'Jebel Jais in Ras Al Khaimah rises 1,934 metres — Jebel Hafeet, by comparison, is about 1,240 m.' }
+  ];
+  const quizBody = $('#quiz-body'), quizResult = $('#quiz-result');
+  if (quizBody && quizResult && $('#quiz-q') && $('#quiz-options')) {
+    const qEl = $('#quiz-q'), optsEl = $('#quiz-options'), fbEl = $('#quiz-feedback'), nextBtn = $('#quiz-next'), stepEl = $('#quiz-step'), barEl = $('#quiz-bar-fill');
+    const KEYS = 'ABCD';
+    let qIndex = 0, score = 0, answered = false, current = null;
+
+    const renderQ = () => {
+      answered = false;
+      const item = QUIZ[qIndex];
+      const order = item.a.map((text, i) => ({ text, correct: i === item.c }));
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      current = order;
+      stepEl.textContent = 'Question ' + (qIndex + 1) + ' of ' + QUIZ.length;
+      barEl.style.width = (qIndex / QUIZ.length * 100) + '%';
+      qEl.textContent = item.q;
+      fbEl.innerHTML = '';
+      nextBtn.disabled = true;
+      nextBtn.textContent = qIndex === QUIZ.length - 1 ? 'See my result' : 'Next question';
+      optsEl.innerHTML = '';
+      order.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'quiz-opt';
+        const k = document.createElement('span'); k.className = 'k'; k.textContent = KEYS[i];
+        const t = document.createElement('span'); t.textContent = o.text;
+        b.append(k, t);
+        b.addEventListener('click', () => answer(i));
+        optsEl.appendChild(b);
+      });
+    };
+    const answer = (i) => {
+      if (answered) return;
+      answered = true;
+      const btns = $$('.quiz-opt', optsEl);
+      btns.forEach((b, k) => { b.disabled = true; if (current[k].correct) b.classList.add('is-correct'); });
+      const correct = current[i].correct;
+      if (!correct) btns[i].classList.add('is-wrong'); else score++;
+      fbEl.innerHTML = (correct ? '<b>Correct!</b> ' : '<b>Not quite.</b> ') + QUIZ[qIndex].why;
+      barEl.style.width = ((qIndex + 1) / QUIZ.length * 100) + '%';
+      nextBtn.disabled = false;
+    };
+    const showResult = () => {
+      quizBody.hidden = true; quizResult.hidden = false;
+      $('#quiz-score-n').textContent = String(score);
+      const n = QUIZ.length;
+      const v = score === n ? { t: 'Perfect union!', ar: 'ممتاز!', p: 'Seven out of seven — you could teach the story yourself. Eid Etihad Saeed!' }
+        : score >= 5 ? { t: 'A true child of the union', ar: '', p: 'A proud score. The timeline above holds the rest of the story.' }
+        : score >= 3 ? { t: 'Not bad at all', ar: '', p: 'You know the landmarks — now go back and read the timeline once more.' }
+        : { t: 'Time for a refresher', ar: '', p: 'Scroll up to the story of 1971 — it is worth the read, and the fireworks are worth the wait.' };
+      const verdict = $('#quiz-verdict');
+      verdict.textContent = v.t;
+      if (v.ar) { const s = document.createElement('span'); s.setAttribute('lang', 'ar'); s.setAttribute('dir', 'rtl'); s.textContent = v.ar; verdict.appendChild(s); }
+      $('#quiz-result-text').textContent = v.p;
+    };
+    nextBtn.addEventListener('click', () => {
+      if (!answered) return;
+      if (qIndex < QUIZ.length - 1) { qIndex++; renderQ(); } else showResult();
+    });
+    $('#quiz-restart')?.addEventListener('click', () => {
+      qIndex = 0; score = 0; quizResult.hidden = true; quizBody.hidden = false; renderQ();
+    });
+    renderQ();
   }
 
   /* ------------------------------------------------------------------

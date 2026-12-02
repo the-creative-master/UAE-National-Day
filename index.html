@@ -36,7 +36,8 @@
         <a href="#story">The Story</a>
         <a href="#emirates">Emirates</a>
         <a href="#symbols">Symbols</a>
-        <a href="#greetings">Greetings</a>
+        <a href="#celebrate">Celebrate</a>
+        <a href="#quiz">Quiz</a>
       </nav>
       <div class="nav-right">
         <a class="btn btn-gold btn-sm nav-cta" href="#greetings">Send a greeting</a>
@@ -49,7 +50,10 @@
       <a href="#story">The Story <span lang="ar" dir="rtl">الحكاية</span></a>
       <a href="#emirates">Emirates <span lang="ar" dir="rtl">الإمارات</span></a>
       <a href="#symbols">Symbols <span lang="ar" dir="rtl">الرموز</span></a>
-      <a href="#greetings">Greetings <span lang="ar" dir="rtl">التهاني</span></a>
+      <a href="#celebrate">Celebrate <span lang="ar" dir="rtl">الاحتفال</span></a>
+      <a href="#food">Food &amp; Heritage <span lang="ar" dir="rtl">المائدة والتراث</span></a>
+      <a href="#voices">Many Voices <span lang="ar" dir="rtl">أصوات كثيرة</span></a>
+      <a href="#quiz">The Quiz <span lang="ar" dir="rtl">الاختبار</span></a>
       <a class="mobile-menu-cta" href="#greetings">Send a greeting <span lang="ar" dir="rtl">أرسل تهنئة</span></a>
     </div>
   </header>
@@ -87,7 +91,7 @@
         </p>
         <div class="hero-cta reveal" style="--d:.4s">
           <a class="btn btn-gold" href="#story">Explore the story</a>
-          <button class="btn btn-ghost" type="button" id="celebrate">
+          <button class="btn btn-ghost" type="button" id="celebrate-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>
             Light the fireworks
           </button>
@@ -152,10 +156,16 @@
     <!-- ============ STORY ============ -->
     <section class="story" id="story">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">The Story <span class="sep">·</span> <span lang="ar" dir="rtl">الحكاية</span></p>
-          <h2>From a desert pledge <em>to a nation</em></h2>
-          <p class="section-lede">In 1971, seven emirates chose unity over going it alone. This is the journey — in nine moments, from a tent in the desert to the country we celebrate today.</p>
+        <div class="story-intro">
+          <figure class="reveal">
+            <img src="assets/img/union.jpg" alt="A 1970s desert majlis: a brass coffee pot, small cups and an open document with a fountain pen on a low wooden table" width="1408" height="768" loading="lazy" decoding="async">
+            <figcaption>A majlis of the era — where the union was discussed over gahwa, long before it was signed.</figcaption>
+          </figure>
+          <div class="section-head reveal" style="--d:.1s">
+            <p class="eyebrow">The Story <span class="sep">·</span> <span lang="ar" dir="rtl">الحكاية</span></p>
+            <h2>From a desert pledge <em>to a nation</em></h2>
+            <p class="section-lede">In 1971, seven emirates chose unity over going it alone. This is the journey — in nine moments, from a tent in the desert to the country we celebrate today.</p>
+          </div>
         </div>
 
         <div class="timeline">
@@ -226,15 +236,52 @@
             </li>
           </ol>
         </div>
+      </div>
+    </section>
 
-        <figure class="quote reveal">
-          <blockquote>
-            “No matter how many buildings, foundations, schools and hospitals we build, or how many bridges we raise, all these are material entities. The real spirit behind the progress is the human spirit, the able man with his intellect and capabilities.”
-          </blockquote>
-          <figcaption>
-            — Sheikh Zayed bin Sultan Al Nahyan <span lang="ar" dir="rtl">الشيخ زايد بن سلطان آل نهيان</span> · Founding Father of the UAE
-          </figcaption>
-        </figure>
+    <!-- ============ FOUNDING FATHER ============ -->
+    <section class="founding" id="founding">
+      <div class="founding-bg" aria-hidden="true">
+        <img src="assets/img/alain.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
+      </div>
+      <div class="container">
+        <div class="founding-head reveal">
+          <p class="eyebrow">The Founding Father <span class="sep">·</span> <span lang="ar" dir="rtl">الوالد المؤسس</span></p>
+          <h2>Sheikh Zayed bin Sultan Al Nahyan</h2>
+          <p class="founding-dates">1918 – 2004 · Ruler of Abu Dhabi 1966 – 2004 · President of the UAE 1971 – 2004</p>
+          <p class="section-lede">The man who imagined the union and spent his life building it — remembered as the Father of the Nation, <span lang="ar" dir="rtl">الوالد المؤسس</span>, for a leadership defined by generosity, tolerance and an unshakable belief in people.</p>
+        </div>
+
+        <div class="quotes reveal" id="quotes">
+          <div class="quote-viewport">
+            <figure class="quote-slide is-active">
+              <span class="q-mark" aria-hidden="true">“</span>
+              <blockquote>Our experiment in federation, in the first instance, arose from a desire to increase the ties that bind us, as well as from the conviction of everyone that they were part of one family, and that they must gather under one leadership.</blockquote>
+              <figcaption><b>On the union</b> — Sheikh Zayed bin Sultan Al Nahyan</figcaption>
+            </figure>
+            <figure class="quote-slide">
+              <span class="q-mark" aria-hidden="true">“</span>
+              <blockquote>No matter how many buildings, foundations, schools and hospitals we build, or how many bridges we raise, all these are material entities. The real spirit behind the progress is the human spirit, the able man with his intellect and capabilities.</blockquote>
+              <figcaption><b>On progress</b> — Sheikh Zayed bin Sultan Al Nahyan</figcaption>
+            </figure>
+            <figure class="quote-slide">
+              <span class="q-mark" aria-hidden="true">“</span>
+              <blockquote>On land and in the sea, our fore-fathers lived and survived in this environment. They were able to do so because they recognised the need to conserve it, to take from it only what they needed to live, and to preserve it for succeeding generations.</blockquote>
+              <figcaption><b>On the environment</b> — Sheikh Zayed bin Sultan Al Nahyan</figcaption>
+            </figure>
+            <figure class="quote-slide">
+              <span class="q-mark" aria-hidden="true">“</span>
+              <blockquote>He who does not know his past cannot make the best of his present and future, for it is from the past that we learn.</blockquote>
+              <figcaption><b>On heritage</b> — Sheikh Zayed bin Sultan Al Nahyan</figcaption>
+            </figure>
+          </div>
+          <div class="quote-controls">
+            <button type="button" id="q-prev" aria-label="Previous quote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <div class="q-dots" id="q-dots" role="tablist" aria-label="Choose a quote"></div>
+            <button type="button" id="q-next" aria-label="Next quote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+          <p class="q-source">Quotes reproduced as published by Khaleej Times, the UAE Ministry of Foreign Affairs and International Cooperation, and Emirates Nature-WWF.</p>
+        </div>
       </div>
     </section>
 
@@ -351,17 +398,7 @@
             </div>
           </article>
           <article class="sym-card reveal">
-            <div class="sym-icon" aria-hidden="true">
-              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M50 92V52"/>
-                <path d="M50 62c-8-6-16-9-24-8M50 56c7-8 15-12 25-12M50 72c-5-4-11-6-17-6M50 48c4-6 10-9 18-10"/>
-                <ellipse cx="30" cy="38" rx="21" ry="9"/>
-                <ellipse cx="70" cy="32" rx="22" ry="10"/>
-                <ellipse cx="50" cy="22" rx="19" ry="9"/>
-                <ellipse cx="24" cy="50" rx="11" ry="6"/>
-                <ellipse cx="78" cy="46" rx="12" ry="7"/>
-              </svg>
-            </div>
+            <img src="assets/img/ghaf.jpg" alt="An ancient ghaf tree standing alone in the desert at golden hour" width="1408" height="768" loading="lazy" decoding="async">
             <div>
               <span class="sym-kicker">National tree</span>
               <h3>The Ghaf <span lang="ar" dir="rtl">شجرة الغاف</span></h3>
@@ -390,8 +427,163 @@
           <p class="fact-text" id="fact-text" aria-live="polite">The UAE flag was designed in 1971 by Abdullah Mohammed Al Maainah — he was nineteen years old.</p>
           <div class="fact-controls">
             <button type="button" id="fact-prev" aria-label="Previous fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <span id="fact-count">1 / 8</span>
+            <span id="fact-count">1 / 12</span>
             <button type="button" id="fact-next" aria-label="Next fact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CELEBRATE ============ -->
+    <section class="celebrate light" id="celebrate">
+      <div class="container">
+        <div class="celebrate-banner reveal">
+          <img src="assets/img/celebrate.jpg" alt="Fireworks in the colours of the UAE flag bursting over the Dubai skyline and reflecting in the water" width="1408" height="768" loading="lazy" decoding="async">
+          <div class="celebrate-banner-text">
+            <p class="eyebrow">2 December <span class="sep">·</span> <span lang="ar" dir="rtl">٢ ديسمبر</span></p>
+            <h2>How the Emirates <em>celebrates</em></h2>
+            <p>From the first flag-raising at sunrise to the last firework at midnight, National Day is felt everywhere — on the roads, in the majlis, and in every home.</p>
+          </div>
+        </div>
+
+        <div class="cele-grid">
+          <article class="cele-card reveal">
+            <div class="cele-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-1.5 3L16 10H5"/></svg></div>
+            <h3>Flag-raisings at sunrise</h3>
+            <p>Schools, government buildings and the Union House itself raise the flag at dawn — the anthem sung by children and officials alike, exactly as it was on 2 December 1971.</p>
+          </article>
+          <article class="cele-card reveal" style="--d:.05s">
+            <div class="cele-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+            <h3>Fireworks after dark</h3>
+            <p>Dubai, Abu Dhabi and Sharjah light up their skylines in red, green, white and gold. Families gather on corniches and rooftops to watch the sky turn into the flag.</p>
+          </article>
+          <article class="cele-card reveal" style="--d:.1s">
+            <div class="cele-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5h12l2 5"/><rect x="3" y="13" width="18" height="5" rx="1"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg></div>
+            <h3>Parades and processions</h3>
+            <p>Classic cars, camels and marching bands fill the streets, with flags on every bonnet and rooftop. The Al Ayyala dance — rows of men with bamboo sticks — keeps the rhythm.</p>
+          </article>
+          <article class="cele-card reveal">
+            <div class="cele-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div>
+            <h3>Heritage villages</h3>
+            <p>Sadu weaving, henna, pearl-diving displays and live cooking of luqaimat and harees — the old ways of life brought into the open for the day.</p>
+          </article>
+          <article class="cele-card reveal" style="--d:.05s">
+            <div class="cele-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 8h-3v10h-5v-6H11v6H6V11H3z"/></svg></div>
+            <h3>Homes and streets in flag colours</h3>
+            <p>Balconies, majlis walls and even cars are draped in the four colours. Children wear the flag as capes, and the greeting <span lang="ar" dir="rtl">عيد اتحاد سعيد</span> is on every doorstep.</p>
+          </article>
+          <article class="cele-card reveal" style="--d:.1s">
+            <div class="cele-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-16 6 16"/><path d="M6.5 14h7"/><path d="M16 20l2-5 2 5"/><path d="M17 18h2"/></svg></div>
+            <h3>The Union Day ceremony</h3>
+            <p>Each year the official Eid Al Etihad celebration brings the story of 1971 to the stage — the pledge, the seven rulers, the first flag — before the whole nation.</p>
+          </article>
+        </div>
+
+        <div class="heritage-strip reveal">
+          <img src="assets/img/heritage.jpg" alt="A restored Emirati heritage village with coral-stone houses, palm-frond huts, a wind tower and UAE flags at sunset" width="1408" height="768" loading="lazy" decoding="async">
+          <div>
+            <p class="eyebrow">Living heritage <span class="sep">·</span> <span lang="ar" dir="rtl">التراث الحي</span></p>
+            <h3>A culture UNESCO lists as humanity's own</h3>
+            <p>The traditions on display every National Day are inscribed on UNESCO's Intangible Cultural Heritage lists — the Al Ayyala dance and Al Razfa, the majlis and Arabic coffee, camel racing, the harees dish and the art of sadu weaving.</p>
+            <ul class="chips" aria-label="UNESCO-listed traditions of the UAE">
+              <li>Al Ayyala <b>2014</b></li>
+              <li>Al Razfa <b>2015</b></li>
+              <li>Majlis <b>2015</b></li>
+              <li>Arabic coffee <b>2015</b></li>
+              <li>Date palm <b>2019</b></li>
+              <li>Camel racing <b>2020</b></li>
+              <li>Falconry <b>2021</b></li>
+              <li>Harees <b>2023</b></li>
+              <li>Al Sadu <b>2025</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOD ============ -->
+    <section class="food" id="food">
+      <div class="container food-grid">
+        <figure class="food-media reveal">
+          <img src="assets/img/food.jpg" alt="A brass tray with luqaimat drizzled in date syrup, dates, machboos, harees and a dallah of Arabic coffee with small cups" width="1408" height="768" loading="lazy" decoding="async">
+          <figcaption>Gahwa and dates — the first welcome in every Emirati home. Shake the cup when you have had enough.</figcaption>
+        </figure>
+        <div class="food-copy reveal" style="--d:.1s">
+          <p class="eyebrow">A Taste of Eid Al Etihad <span class="sep">·</span> <span lang="ar" dir="rtl">من المائدة الإماراتية</span></p>
+          <h2>What the majlis <em>serves</em></h2>
+          <p class="section-lede">National Day hospitality follows the old rhythms: gahwa poured from the dallah, dates offered first, and slow-cooked dishes that take the whole morning.</p>
+          <ul class="food-list">
+            <li><b>Luqaimat</b><span lang="ar" dir="rtl">لقيمات</span><p>Crisp golden dumplings drizzled with date syrup and sesame — the sweet of every celebration.</p></li>
+            <li><b>Harees</b><span lang="ar" dir="rtl">هريس</span><p>Wheat and meat simmered for hours until silky. On UNESCO's heritage list since 2023.</p></li>
+            <li><b>Machboos</b><span lang="ar" dir="rtl">مجبوس</span><p>Spiced rice with lamb, chicken or fish, dried lime and onion — the Emirati cousin of kabsa and biryani.</p></li>
+            <li><b>Balaleet</b><span lang="ar" dir="rtl">بلاليط</span><p>Sweet, cardamom-scented vermicelli, often crowned with an omelette for breakfast.</p></li>
+            <li><b>Gahwa &amp; dates</b><span lang="ar" dir="rtl">قهوة عربية وتمر</span><p>Cardamom and saffron coffee poured from a tall brass dallah, always with the right hand, always with dates.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VOICES ============ -->
+    <section class="voices light" id="voices">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">One nation, many voices <span class="sep">·</span> <span lang="ar" dir="rtl">أمة واحدة وأصوات كثيرة</span></p>
+          <h2>National Day in <em>the languages</em> of the UAE</h2>
+          <p class="section-lede">Almost nine in ten residents of the Emirates were born abroad. On 2 December the greeting is said in hundreds of languages — here are twenty of them.</p>
+        </div>
+        <div class="voice-grid reveal">
+          <div class="voice" lang="ar" dir="rtl"><span class="v-greet">عيد اتحاد سعيد</span><span class="v-lang">Arabic · العربية</span></div>
+          <div class="voice" lang="en"><span class="v-greet">Happy National Day</span><span class="v-lang">English</span></div>
+          <div class="voice" lang="hi"><span class="v-greet">राष्ट्रीय दिवस मुबारक हो</span><span class="v-lang">Hindi · हिन्दी</span></div>
+          <div class="voice" lang="ur" dir="rtl"><span class="v-greet">یومِ اتحاد مبارک ہو</span><span class="v-lang">Urdu · اردو</span></div>
+          <div class="voice" lang="bn"><span class="v-greet">জাতীয় দিবসের শুভেচ্ছা</span><span class="v-lang">Bengali · বাংলা</span></div>
+          <div class="voice" lang="ne"><span class="v-greet">राष्ट्रिय दिवसको शुभकामना</span><span class="v-lang">Nepali · नेपाली</span></div>
+          <div class="voice" lang="tl"><span class="v-greet">Maligayang Araw ng Pagkakaisa!</span><span class="v-lang">Filipino</span></div>
+          <div class="voice" lang="ml"><span class="v-greet">ദേശീയ ദിനാശംസകൾ</span><span class="v-lang">Malayalam · മലയാളം</span></div>
+          <div class="voice" lang="ta"><span class="v-greet">தேசிய தின வாழ்த்துக்கள்</span><span class="v-lang">Tamil · தமிழ்</span></div>
+          <div class="voice" lang="si"><span class="v-greet">ජාතික දිනය සුබ පැතුම්</span><span class="v-lang">Sinhala · සිංහල</span></div>
+          <div class="voice" lang="zh-Hans"><span class="v-greet">阿联酋国庆节快乐</span><span class="v-lang">Chinese · 中文</span></div>
+          <div class="voice" lang="ko"><span class="v-greet">국경일 축하합니다</span><span class="v-lang">Korean · 한국어</span></div>
+          <div class="voice" lang="th"><span class="v-greet">สวัสดีวันชาติ</span><span class="v-lang">Thai · ไทย</span></div>
+          <div class="voice" lang="vi"><span class="v-greet">Chúc mừng Ngày Quốc khánh</span><span class="v-lang">Vietnamese · Tiếng Việt</span></div>
+          <div class="voice" lang="id"><span class="v-greet">Selamat Hari Nasional</span><span class="v-lang">Indonesian</span></div>
+          <div class="voice" lang="fa" dir="rtl"><span class="v-greet">عید اتحاد مبارک</span><span class="v-lang">Persian · فارسی</span></div>
+          <div class="voice" lang="tr"><span class="v-greet">Milli Bayramınız kutlu olsun</span><span class="v-lang">Turkish · Türkçe</span></div>
+          <div class="voice" lang="fr"><span class="v-greet">Joyeuse fête nationale</span><span class="v-lang">French · Français</span></div>
+          <div class="voice" lang="es"><span class="v-greet">¡Feliz Día Nacional!</span><span class="v-lang">Spanish · Español</span></div>
+          <div class="voice" lang="ru"><span class="v-greet">С Национальным днём ОАЭ!</span><span class="v-lang">Russian · Русский</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="quiz" id="quiz">
+      <div class="container">
+        <div class="quiz-card reveal">
+          <p class="eyebrow">The Union Quiz <span class="sep">·</span> <span lang="ar" dir="rtl">اختبر معلوماتك</span></p>
+          <h2>How well do you know <em>the union?</em></h2>
+
+          <div class="quiz-body" id="quiz-body">
+            <div class="quiz-progress">
+              <span id="quiz-step">Question 1 of 7</span>
+              <div class="quiz-bar" aria-hidden="true"><i id="quiz-bar-fill"></i></div>
+            </div>
+            <h3 class="quiz-q" id="quiz-q" aria-live="polite"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback"></p>
+            <div class="quiz-actions">
+              <button class="btn btn-gold" type="button" id="quiz-next" disabled>Next question</button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" hidden>
+            <div class="quiz-score"><span id="quiz-score-n">0</span><span class="of">/ 7</span></div>
+            <h3 id="quiz-verdict">Perfect union!</h3>
+            <p id="quiz-result-text"></p>
+            <div class="quiz-actions">
+              <button class="btn btn-gold" type="button" id="quiz-restart">Try again</button>
+              <a class="btn btn-ghost" href="#greetings">Send a greeting</a>
+            </div>
           </div>
         </div>
       </div>
@@ -469,8 +661,13 @@
         <nav class="f-links" aria-label="Footer">
           <h4>Explore</h4>
           <a href="#story">The Story</a>
+          <a href="#founding">The Founding Father</a>
           <a href="#emirates">The Seven Emirates</a>
           <a href="#symbols">Symbols of the Union</a>
+          <a href="#celebrate">How the Emirates Celebrates</a>
+          <a href="#food">A Taste of Eid Al Etihad</a>
+          <a href="#voices">National Day in 20 Languages</a>
+          <a href="#quiz">The Union Quiz</a>
           <a href="#greetings">Send a Greeting</a>
         </nav>
         <div class="f-meta">
