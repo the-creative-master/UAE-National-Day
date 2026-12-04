@@ -73,13 +73,29 @@
   /* ------------------------------------------------------------------
    * "Today" label + counters
    * ------------------------------------------------------------------ */
-  const todayLabel = $('#today-label');
-  if (todayLabel) {
-    try {
-      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', day: 'numeric', month: 'numeric' }).formatToParts(new Date());
-      const d = +parts.find(p => p.type === 'day').value, m = +parts.find(p => p.type === 'month').value;
-      todayLabel.textContent = (d === 2 && m === 12) ? 'Today' : 'Commemorating';
-    } catch (e) { /* keep default */ }
+  /* Site is closed: ribbon height drives the fixed nav offset */
+  const ribbon = $('.closed-ribbon');
+  if (ribbon) {
+    const setRibbon = () => document.documentElement.style.setProperty('--ribbon-h', ribbon.offsetHeight + 'px');
+    setRibbon();
+    window.addEventListener('resize', setRibbon);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setRibbon);
+  }
+
+  /* Countdown to the 56th Eid Al Etihad — 2 December 2027, Gulf Standard Time */
+  const cdTarget = new Date('2027-12-02T00:00:00+04:00').getTime();
+  const cd = { d: $('#cd-days'), h: $('#cd-hours'), m: $('#cd-mins'), s: $('#cd-secs') };
+  if (cd.d && cd.h && cd.m && cd.s) {
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const diff = Math.max(0, cdTarget - Date.now());
+      cd.d.textContent = String(Math.floor(diff / 864e5));
+      cd.h.textContent = pad(Math.floor(diff / 36e5) % 24);
+      cd.m.textContent = pad(Math.floor(diff / 6e4) % 60);
+      cd.s.textContent = pad(Math.floor(diff / 1e3) % 60);
+    };
+    tick();
+    setInterval(tick, 1000);
   }
 
   const UNION = new Date('1971-12-02T00:00:00+04:00');
@@ -115,7 +131,8 @@
   if (hero && canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, stars = [], rockets = [], sparks = [];
-    let raf = 0, last = 0, nextLaunch = 600, running = false;
+    const SITE_CLOSED = true; // celebration over: fireworks only on request
+    let raf = 0, last = 0, nextLaunch = SITE_CLOSED ? Infinity : 600, running = false;
     const PALETTE = ['#ff4d4d', '#ff8a80', '#37d67a', '#9df5c2', '#ffffff', '#fff4c7', '#ffd166', '#f1d27b'];
 
     const makeStars = () => {

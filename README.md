@@ -2,6 +2,8 @@
 
 An independent, celebratory single-page website for the 55th National Day of the United Arab Emirates (2 December 2026), built as a tribute from Sharjah. **Not an official government website.**
 
+> **Status: closed.** The celebration ended on 2 December 2026. The site now shows a "concluded" ribbon, a farewell hero with a live countdown to the 56th (2 December 2027), fireworks only on request, and all content remains browsable as an archive.
+
 ## What's inside
 
 | Section | What it does |
